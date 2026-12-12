@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astryx × Packet Guardian — Portfolio</title>
+<meta name="description" content="Portfolio uniting the Astryx sci-fi universe and Packet Guardian, an educational hospital-network tower-defense prototype. AI use disclosed throughout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Style guide tokens: violet main, steel + cyan supporting, amber accent */
+:root{
+  --violet:#2A085C; --steel:#1A1C24; --cyan:#00E5FF; --amber:#FFB300;
+  --text:#ECEAF4; --muted:#B9B4CC; --panel:#22183A; --line:rgba(0,229,255,.28);
+  --head:'Orbitron',system-ui,sans-serif;
+  --body:'Comic Sans MS','Comic Sans','Comic Neue',cursive,sans-serif;
+  --nav-h:60px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--steel);color:var(--text);font-family:var(--body);font-size:1.05rem;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:var(--amber)}
+a:hover{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);letter-spacing:.04em;line-height:1.25;margin:0 0 .6em}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);color:var(--cyan);text-shadow:0 0 18px rgba(0,229,255,.35)}
+h3{font-size:1.1rem;color:var(--amber)}
+h4{font-size:.95rem;color:var(--cyan)}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:#000;padding:.5em 1em;z-index:100}
+.skip:focus{left:1em}
+
+/* Sticky nav: scrolls sideways on small screens so all 7 links stay reachable */
+nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:1rem;padding:0 1rem;
+  background:rgba(26,28,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--head);font-weight:900;color:var(--text);text-decoration:none;white-space:nowrap;font-size:.95rem}
+.brand span{color:var(--amber)}
+nav ol{list-style:none;margin:0;padding:0;display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:thin;flex:1}
+nav li{flex:0 0 auto}
+nav ol a{display:block;padding:.45em .75em;border-radius:4px;color:var(--muted);text-decoration:none;font-family:var(--head);font-size:.72rem;letter-spacing:.06em;white-space:nowrap;border:1px solid transparent}
+nav ol a:hover{color:var(--text);border-color:var(--line)}
+nav ol a.active{color:var(--steel);background:var(--cyan);font-weight:700}
+
+/* Hero uses the revised concept image */
+.hero{position:relative;min-height:78vh;display:grid;place-items:end start;padding:3rem 1.25rem;
+  background:linear-gradient(180deg,rgba(26,28,36,.15) 0%,rgba(42,8,92,.55) 55%,var(--steel) 100%),url("images/a3-revised.jpg") center/cover no-repeat}
+.hero-inner{max-width:900px}
+.hero h1{font-size:clamp(2rem,7vw,4.2rem);color:#fff;text-shadow:0 0 24px rgba(0,229,255,.5)}
+.hero h1 .x{color:var(--amber)}
+.hero p{font-size:1.15rem;max-width:640px;text-shadow:0 2px 8px #000}
+.hero .cap{font-size:.8rem;color:var(--muted);margin-top:1rem;background:rgba(26,28,36,.8);padding:.4em .7em;border-left:3px solid var(--amber);display:inline-block}
+.btn{display:inline-block;margin-top:.5rem;padding:.7em 1.3em;background:var(--amber);color:#1A1C24;font-family:var(--head);font-weight:700;font-size:.85rem;text-decoration:none;border-radius:4px;letter-spacing:.05em}
+.btn:hover{background:var(--cyan);color:#1A1C24}
+
+/* Section shell: alternate violet and steel bands */
+section{scroll-margin-top:var(--nav-h);padding:4.5rem 1.25rem;border-top:1px solid var(--line)}
+section:nth-of-type(odd){background:linear-gradient(180deg,var(--violet),#1d0742)}
+.wrap{max-width:980px;margin:0 auto}
+.kicker{font-family:var(--head);font-size:.72rem;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:.4rem}
+.source{font-size:.85rem;color:var(--muted);margin-bottom:2rem}
+
+/* Disclosure + framing callouts */
+.disclose,.frame,.flag{border-left:4px solid var(--amber);background:rgba(255,179,0,.08);padding:1em 1.2em;margin:1.5rem 0;border-radius:0 6px 6px 0;font-size:.95rem}
+.disclose strong,.frame strong{font-family:var(--head);font-size:.78rem;letter-spacing:.1em;color:var(--amber);display:block;margin-bottom:.3em}
+.frame{border-color:var(--cyan);background:rgba(0,229,255,.07)}
+.frame strong{color:var(--cyan)}
+.flag{border-color:#ff6b6b;background:rgba(255,107,107,.1)}
+.flag strong{color:#ff9b9b;font-family:var(--head);font-size:.78rem;letter-spacing:.1em;display:block}
+
+/* Story column reads like a ghost's testimony */
+.story{max-width:68ch;margin:0 auto;font-size:1.1rem}
+.story p:first-of-type::first-letter{font-family:var(--head);font-size:3rem;float:left;line-height:1;margin:.05em .12em 0 0;color:var(--amber)}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.5rem 0 2rem;padding:0;list-style:none;counter-reset:b}
+.beats li{counter-increment:b;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:6px;padding:.7em;font-size:.88rem}
+.beats li::before{content:counter(b,decimal-leading-zero);display:block;font-family:var(--head);color:var(--cyan);font-size:.75rem}
+
+/* Cards, grids, FAQ */
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem}
+section:nth-of-type(odd) .card{background:rgba(26,28,36,.6)}
+.terminal{background:#0b0c11;border:1px solid var(--cyan);border-radius:8px;padding:1.25rem 1.4rem;font-size:1.05rem;box-shadow:0 0 24px rgba(0,229,255,.18)}
+.terminal .who{font-family:var(--head);font-size:.75rem;color:var(--cyan);letter-spacing:.12em}
+details{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:6px;margin:.6rem 0}
+summary{cursor:pointer;padding:.9em 1em;font-family:var(--head);font-size:.85rem;color:var(--text);letter-spacing:.03em}
+summary::marker{color:var(--amber)}
+details[open] summary{color:var(--cyan)}
+details > div{padding:0 1em 1em}
+.tag{font-size:.85rem;color:var(--cyan)}
+
+/* Figures: every image carries an AI disclosure caption */
+figure{margin:0;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure img{width:100%;height:auto;aspect-ratio:1024/559;object-fit:cover}
+figcaption{padding:.9em 1em;font-size:.88rem;color:var(--muted)}
+figcaption b{color:var(--text);font-family:var(--head);font-size:.8rem;letter-spacing:.05em;display:block;margin-bottom:.3em}
+.ai{display:inline-block;margin-top:.4em;font-size:.75rem;color:#1A1C24;background:var(--amber);padding:.1em .5em;border-radius:3px;font-weight:700}
+.placeholder{aspect-ratio:1024/559;display:grid;place-items:center;text-align:center;padding:1rem;background:repeating-linear-gradient(45deg,#1d1f29,#1d1f29 10px,#22243000 10px,#222430 20px);color:#ff9b9b;font-family:var(--head);font-size:.78rem;letter-spacing:.08em}
+.game-embed{margin-top:1.5rem;border-color:var(--cyan);box-shadow:0 0 24px rgba(0,229,255,.18)}
+.game-embed iframe{display:block;width:100%;height:min(80vh,720px);min-height:480px;border:0;background:#008080}
+.prompt{font-size:.85rem;color:var(--muted);font-style:italic}
+
+/* Packet Guardian panel nods to the game's 90s desktop */
+.win{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000;font-family:var(--body)}
+.win .bar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-family:var(--head);font-size:.75rem;padding:.35em .6em;letter-spacing:.06em}
+.win .body{padding:1rem 1.2rem}
+.win a{color:#000080}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:.5em 0 .5em 2.6em;position:relative;border-bottom:1px dashed var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.45em;width:1.9em;height:1.9em;display:grid;place-items:center;border:1px solid var(--cyan);border-radius:50%;font-family:var(--head);font-size:.75rem;color:var(--cyan)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.7em;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:.75rem;color:var(--amber);letter-spacing:.06em}
+blockquote{margin:1rem 0;padding:.2em 1.2em;border-left:3px solid var(--cyan);color:var(--text)}
+
+footer{padding:2.5rem 1.25rem;background:#111218;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+footer .wrap{display:grid;gap:1rem}
+
+@media (max-width:640px){
+  :root{--nav-h:54px}
+  .brand{display:none}
+  section{padding:3.25rem 1rem}
+  .hero{min-height:70vh}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#origin">Skip to content</a>
+
+<nav aria-label="Sections">
+  <a class="brand" href="#top">ASTRYX <span>×</span> PG</a>
+  <ol>
+    <li><a href="#origin">1 · Ashes &amp; Vengeance</a></li>
+    <li><a href="#vault">2 · Data Vault</a></li>
+    <li><a href="#ethics">3 · Ethics</a></li>
+    <li><a href="#about">4 · About</a></li>
+    <li><a href="#game">5 · Packet Guardian</a></li>
+    <li><a href="#visual">6 · Star-Forged</a></li>
+    <li><a href="#audio">7 · Audio &amp; Remixes</a></li>
+  </ol>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="kicker">Portfolio</div>
+    <h1>ASTRYX <span class="x">×</span> PACKET GUARDIAN</h1>
+    <p>A star-forged sci-fi universe and a hospital-network defense game, built with generative AI — and documented honestly, line by line, about which parts are mine and which parts are the machine's.</p>
+    <a class="btn" href="#origin">Enter the archive</a><br>
+    <span class="cap">Hero image: revised concept image — rain-soaked street-level view of a neon city with violet, cyan and gold sigils. <strong>AI-generated</strong>, then revised against my style guide.</span>
+  </div>
+</header>
+
+<main>
+
+<!-- Section 1 -->
+<section id="origin" aria-labelledby="h-origin">
+  <div class="wrap">
+    <div class="kicker">Section 01</div>
+    <h2 id="h-origin">Ashes &amp; Vengeance</h2>
+    <p class="source">Origin story. Outline by me (no AI); prose by Gemini (Story 1 of 3).</p>
+
+    <div class="frame"><strong>Framing note</strong>
+      This origin story is a standalone gothic exercise in voice. Its city, gang, and characters (Vance, Lord Vane) are <em>not</em> Astryx canon — no factions, places, or events below should be read as part of the Astryx universe. It sets the gritty, high-stakes tone the rest of this site borrows.
+    </div>
+
+    <h3>My outline (written without AI)</h3>
+    <p><strong>Voice:</strong> narrated by the main character, who died. <strong>Tone:</strong> edgy, gritty, violent. <strong>Mood:</strong> depressing and gothic.</p>
+    <ol class="beats">
+      <li>Prologue — telling this from beyond the grave, looking down at my own coffin</li>
+      <li>Founding — a gang born in the city slums after rich tyrants burned our homes</li>
+      <li>The oath — sworn in a ruined church to hunt our oppressors</li>
+      <li>First mission — a savage ambush on a politician that turned into a bloodbath</li>
+      <li>Corruption — my allies, corrupted by power, betray me</li>
+      <li>Ending — my spirit hunts the gang and watches the whole place burn</li>
+    </ol>
+
+    <h3>The story</h3>
+    <div class="story">
+      <p>Rain slicked the raw pine of my coffin, water pooling in the carved grooves where my dead eyes could no longer weep. I hovered six feet above the mud, watching two line-jumpers shovel heavy clay onto the box containing my cold flesh. No one mourned. The men standing at the edge of the pit were the very brothers who put me in it.</p>
+      <p>We didn't start as murderers; we started as ash. Five years ago, the silver-tongued aristocrats down in the lower ward burned our tenement blocks to make room for their grand stone promenades. My sister suffocated in that fire; Vance lost his hands to the embers. Out of the smoke, four of us crawled into the belly of the ruined cathedral on Black-Gutter Lane. Beneath a headless statue of a long-forgotten saint, we slit our palms over a shattered stone altar and swore an oath: total ruin to the tyrants who stole our lives.</p>
+      <p>Our first strike was poetry written in blood. We caught Lord Vane's carriage in a blind alleyway during a downpour. We didn't just assassinate him—we made an example. Vance broke the driver's neck while I dragged Vane out into the mud by his silk cravat. He begged, offering us coin, land, titles. I silenced him with six inches of cold iron through the throat. The alley ran red, and for a fleeting month, we were the specters that made the ruling class lock their gates.</p>
+      <p>But gold is a slow poison. Once we stripped the dead aristocrats of their estate keys and velvet purses, the oath withered. Vance stopped wearing slum rags and started wearing gold signet rings. My lieutenants, once starved wolves, turned into bloated parasites. They didn't want to destroy the hierarchy anymore; they wanted to sit atop it. When I refused to let us take extortion money from the very street vendors we had sworn to protect, Vance made his move. A glass of poisoned wine, three dagger thrusts to my ribs in the dark, and a midnight dump into a shallow hole.</p>
+      <p>They think the dirt marks the end of me. They are dead wrong.</p>
+      <p>Death hasn't cooled my rage; it has freed it from the cage of bone. From this hollow air, I watch Vance adjust his mink coat over the freshly turned grave. He feels the sudden, unnatural chill sticking to his spine. He looks around, eyes darting into the twilight shadows, but he can't fight what he can't cut. I am coming for every single one of them. I will burn the mansions, I will tear down their newly bought throne, and I will force Vance to choke on the embers of the empire we swore to destroy.</p>
+    </div>
+
+    <div class="disclose"><strong>AI authorship &amp; edits</strong>
+      The prose above is Gemini's output from the first of three prompt iterations, reproduced without rewriting. The AI kept my sensory, gothic voice but changed one of my beats: I planned an open ideological clash, and it turned the betrayal into a covert killing — "a glass of poisoned wine, three dagger thrusts." Where the voice slipped, it slipped into generic patterns (rapid thoughts, exaggerated sensory detail) rather than behavior unique to this character. My position: I wrote the outline, but I did not draft or proofread the prose, so I do not claim authorship of the generated text.
+    </div>
+  </div>
+</section>
+
+<!-- Section 2 -->
+<section id="vault" aria-labelledby="h-vault">
+  <div class="wrap">
+    <div class="kicker">Section 02</div>
+    <h2 id="h-vault">Astryx Data Vault</h2>
+    <p class="source">Audience touchpoint. Drafts by me; final wording polished with Gemini.</p>
+
+    <div class="terminal" role="note" aria-label="Archivist V-8 welcome message">
+      <div class="who">▸ ARCHIVIST V-8 · AUTOMATED AI UNIT</div>
+      <p style="margin:.6em 0 0">"Greetings, traveler. You have established a link with the Astryx Data Vault. I am Archivist V-8—an automated intelligence unit programmed to guide you through universe lore, faction records, and project updates. What knowledge do you seek today?"</p>
+    </div>
+    <p class="tag" style="margin-top:.6rem">This is a scripted chatbot persona, not a person. It says so in its first line on purpose — the persona can invite a one-sided, parasocial connection, so the AI label stays visible.</p>
+
+    <h3 style="margin-top:2rem">Vault FAQ</h3>
+    <details open><summary>What is Astryx?</summary><div><p>Astryx is a star-forged sci-fi universe centering on cosmic technology, ancient mysteries, and gothic orbital citadels floating in deep space.</p></div></details>
+    <details><summary>Where can I read or explore the lore?</summary><div><p>Access our complete archive records, community logs, and monthly lore digests directly via the official Astryx terminal and Discord hub.</p><p class="tag">Concept-stage note: the terminal and Discord hub are part of the planned audience experience; no live link exists yet.</p></div></details>
+    <details><summary>Can I create my own fan art or original characters in Astryx?</summary><div><p>Absolutely. Non-commercial fan creations and OC lore are welcome within our star-forged community guidelines.</p></div></details>
+    <details><summary>What inspired the aesthetic of Astryx?</summary><div><p>Astryx merges gothic cathedral architecture with cosmic sci-fi, drawing tonal inspiration from dark space operas, cybernetic design, and story-driven sagas like Arcane and Halo.</p></div></details>
+    <details><summary>Business, licensing, or custom story requests (boundary)</summary><div><p><strong>Terminal Boundary Reached:</strong> As an automated archivist, I cannot process official business inquiries, licensing, or custom story commissions. Please direct all human partnership and team requests to the human team.</p><p class="tag">Concept-stage note: no contact address is live yet.</p></div></details>
+
+    <h3 style="margin-top:2.5rem">Three-part social series</h3>
+    <div class="grid">
+      <article class="card"><figure style="margin:-1.25rem -1.25rem 1rem;border:0;border-radius:8px 8px 0 0"><img src="images/a7-post1.webp" loading="lazy" width="1344" height="756" alt="Illustrated gothic cathedral citadel with blue-lit spires floating in deep space, circled by a dark orbital ring and small ships against a violet nebula."></figure><h4>Post 1 · Orbital Citadels</h4>
+        <p>Floating amidst the void, the gothic orbital citadels of <em>Astryx</em> stand as monuments to lost cosmic tech. Which faction's oath will you claim when the gates open?</p>
+        <p class="tag">#Astryx #SciFi #ConceptArt</p>
+        <p class="prompt">Image prompt: a massive gothic space citadel floating in deep space, glowing neon blue lines, dark orbital ring, cel-shaded anime concept art.</p></article>
+      <article class="card"><figure style="margin:-1.25rem -1.25rem 1rem;border:0;border-radius:8px 8px 0 0"><img src="images/a7-post2.webp" loading="lazy" width="1344" height="756" alt="A cybernetic tiger with black armor plates and glowing blue stripes walks through lush synthetic foliage inside a glass bio-dome, with glowing mushrooms in jars nearby."></figure><h4>Post 2 · Cyber Biomes</h4>
+        <p>Synthetic foliage and glowing circuitry collide within the deep obsidian bio-domes of Astryx. What secrets hide within the cybernetic fauna?</p>
+        <p class="tag">#ConceptArt #AnimeAesthetic #SciFiWorld</p>
+        <p class="prompt">Image prompt: a cybernetic tiger with glowing blue circuitry on obsidian armor walking through synthetic foliage in a futuristic bio-dome.</p></article>
+      <article class="card"><figure style="margin:-1.25rem -1.25rem 1rem;border:0;border-radius:8px 8px 0 0"><img src="images/a7-post3.webp" loading="lazy" width="1344" height="756" alt="A large holographic terminal showing star maps, planets and space-station schematics glows violet and cyan above a console in a vaulted gothic control room lined with retro monitors."></figure><h4>Post 3 · The Archives Open</h4>
+        <p>Step into the archives. The Astryx Discord terminal is now live—connect with fellow creators, explore lore, and shape the cosmos with us. Link in bio</p>
+        <p class="prompt">Image prompt: a glowing holographic terminal displaying space archives in a gothic control room, vibrant neon lighting.</p></article>
+    </div>
+    <div class="disclose"><strong>AI disclosure</strong>Post text was drafted by me and polished with Gemini; Gemini added world vocabulary like "void" and restyled my plain boundary reply into the "Terminal Boundary Reached" message. Post images were AI-generated from the prompts shown.</div>
+  </div>
+</section>
+
+<!-- Section 3 -->
+<section id="ethics" aria-labelledby="h-ethics">
+  <div class="wrap">
+    <div class="kicker">Section 03</div>
+    <h2 id="h-ethics">Ethics &amp; Transparency</h2>
+    <p class="source">Ethics statement. Brainstorm by me (no AI); statement drafted by Gemini from my ideas.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Part 1 · AI Use Policy</h3>
+        <p>The Astryx universe explores complex themes of technology, humanity, and consciousness. In alignment with these thematic foundations, our production model balances technological efficiency with uncompromising human artistic intent.</p>
+        <p><strong>Permitted Assistive Use:</strong> AI-assisted tools are permitted solely for early-stage conceptual drafting, generative background textures, ambient audio elements, and preliminary sound-design ideation.</p>
+        <p><strong>Mandatory Human Authorship:</strong> Core narrative arcs, canon worldbuilding decisions, character design, key audio direction, and primary thematic development must remain exclusively under human direction and creative control.</p>
+        <p><strong>Final Script &amp; Asset Integrity:</strong> No unreviewed, pure-machine-generated scripts, voice tracks, or core narrative lore assets may be published as official canon. Every published asset must undergo human review, editing, and final approval to ensure artistic integrity and intentionality.</p>
+      </article>
+      <article class="card">
+        <h3>Part 2 · Disclosure &amp; Transparency Practice</h3>
+        <p>We believe our audience deserves full clarity regarding how technology intersects with our creative workflow. Astryx adheres to a clear disclosure framework across all distribution channels:</p>
+        <p><strong>Show Notes &amp; Descriptions:</strong> Any audio episode, narrative log, or supplementary release incorporating AI-assisted drafting or asset generation will include an explicit disclosure statement within its accompanying show notes or publication metadata.</p>
+        <p><strong>Metadata Tagging:</strong> Digital distribution assets will include standardized metadata tags indicating the degree and scope of machine assistance utilized during production.</p>
+        <p><strong>Centralized Transparency Hub:</strong> A dedicated transparency page on the official Astryx project website will maintain an up-to-date breakdown of all creative software, algorithmic tools, and generative models integrated into the project's pipeline.</p>
+      </article>
+      <article class="card">
+        <h3>Part 3 · Scaling &amp; Compliance Clause</h3>
+        <p>As Astryx evolves from an independent lore project into an expanded narrative brand, our ethics monitoring will scale alongside production volume and commercialization:</p>
+        <p><strong>Phase I (Indie Production):</strong> Compliance is maintained through self-policed creator disclosures and standard show-note labeling for all released assets.</p>
+        <p><strong>Phase II (Commercial Scaling):</strong> Upon reaching defined commercial thresholds—including formal monetization, studio partnerships, or multi-platform syndication—Astryx will establish a publicly accessible Compliance &amp; Disclosure Register.</p>
+        <p><strong>Phase III (Full Enterprise Standard):</strong> At full commercial operation, the project commits to formal annual audits of its asset pipeline, disclosure compliance, and AI tool usage to ensure strict adherence to this founding agreement.</p>
+      </article>
+    </div>
+    <div class="disclose"><strong>Document disclosure</strong>
+      Notice: In compliance with the standards outlined in Part 2 of this policy, this Ethics Statement document was drafted with the assistance of artificial intelligence and reviewed, refined, and authorized by the primary human creator(s) of Project Astryx.
+    </div>
+    <p class="tag">This website is that Part 2 "transparency page" in practice: every section names which tool touched it.</p>
+  </div>
+</section>
+
+<!-- Section 4 -->
+<section id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="kicker">Section 04</div>
+    <h2 id="h-about">About Packet Guardian &amp; Astryx</h2>
+    <p class="source">Curatorial statement. My answers polished into an About page by Claude (Opus 5.5).</p>
+
+    <p>This portfolio holds two worlds. <strong>Astryx</strong> is the star-forged universe of Sections 2, 6 and 7 — gothic orbital citadels, ancient cosmic tech, and the archive that guards them. <strong>Packet Guardian</strong> is the game of Section 5, and the curatorial statement below is its About page.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>The stakes: a hospital under siege</h3>
+        <p>Somewhere behind every hospital monitor, a network is under siege. Most people never see it. Packet Guardian puts you in the chair of the one person who does.</p>
+        <p>Packet Guardian is a browser-based tower defense game about network traffic. Data packets stream toward a hospital network, and most of them are harmless: lab results, patient records, the ordinary pulse of a building that keeps people alive. Hidden among them are bad packets. Your job is to place defenses along the path and stop the malicious traffic before it gets in. Let too much through and the network starts to fail.</p>
+      </article>
+      <article class="card">
+        <h3>From Frutiger Aero to a breaking 90s desktop</h3>
+        <p>The setting is deliberately ordinary. The whole game lives inside a 1990s Windows desktop: gray beveled windows, chunky buttons, a flat teal background. It is the look of a machine built to be trusted, the computer in the back office nobody questions. That familiarity is the point. Attacks rarely announce themselves. They arrive inside the tools people already rely on.</p>
+        <p>As the defense weakens, the desktop starts to break. Green Matrix-style code leaks through the interface and spreads as the attack gains ground. The code is not decoration; it is the intrusion made visible. A face in the corner is calm and happy while the network holds; as damage builds, its expression slides toward panic and its color drains into the same toxic green as the code.</p>
+        <p>Early builds used a glossy Frutiger Aero style, all soft gradients and bright optimism. Halfway through, I replaced it with the 90s desktop. Aero felt too clean for a game about compromise. The older interface already looks fragile, and watching it get eaten by green code feels like watching something real go wrong.</p>
+      </article>
+      <article class="card">
+        <h3>How it was made — and its limits</h3>
+        <p>Packet Guardian was vibe coded: an AI assistant generated code from my descriptions while I tested, corrected, and redirected each version. It is a prototype, not a security tool, and it does not simulate real protocols or attacks in detail. What it tries to capture is the feeling of defense work: constant traffic, limited resources, and the knowledge that one missed packet can matter to people who will never know you were there.</p>
+        <p>I study cybersecurity, and I wanted to make something that shows why defenders care. Networks are infrastructure, hospitals depend on them, and somebody has to stand at the gate.</p>
+        <p><a href="#game">Load the game, watch the traffic, and try to keep the face smiling.</a></p>
+      </article>
+    </div>
+    <div class="disclose"><strong>AI disclosure</strong>The statement above is Claude's (Opus 5.5) polish of my own written answers, lightly trimmed into three parts for this page. The design decisions it describes — the hospital setting, the 90s desktop, risky recovery — are mine; the code is AI-generated.</div>
+  </div>
+</section>
+
+<!-- Section 5 -->
+<section id="game" aria-labelledby="h-game">
+  <div class="wrap">
+    <div class="kicker">Section 05</div>
+    <h2 id="h-game">Packet Guardian (Vibe-Coded Game)</h2>
+    <p class="source">Vibe-coded game. Design spec by me (no AI); code generated by Claude (Opus 5.5) across 10 prompts.</p>
+
+    <div class="flag"><strong>Educational prototype</strong>Packet Guardian is a game, not a security tool. It does not simulate real protocols or attacks in detail, and nothing in it should be used to make real security decisions.</div>
+
+    <div class="grid" style="align-items:start">
+      <div class="win">
+        <div class="bar">PACKET_GUARDIAN.EXE</div>
+        <div class="body">
+          <p><strong>Defend a hospital network.</strong> Packets travel along a path; place filters and firewalls to destroy the bad ones and lead good packets to the network. As health drops, toxic-green Matrix code leaks through the desktop.</p>
+          <p><strong>Mechanics I directed:</strong> credits and upgrades, a rate-limiter tower, encrypted tunnel packets and a boss, DDoS waves, hospital files attackers can target, an email filter, backup server, honeypot and SIEM board, a ransomware screen with risky payment, backups that can fail, and an ILOVEYOU worm Easter egg.</p>
+          <p style="margin-bottom:.4em"><a href="https://github.com/Mo200909/Packet-Guardian-Network-Defense-Game">View the repository on GitHub →</a></p>
+          <p style="margin:0"><a href="packet-guardian.html">Play the prototype (local copy) →</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playable embed: lazy-loaded so the game (and its audio) only starts when scrolled to -->
+    <figure class="game-embed">
+      <iframe src="packet-guardian.html" title="Packet Guardian — playable educational prototype" loading="lazy"></iframe>
+      <figcaption><b>Play it here</b>Packet Guardian runs right in this page. Click inside the window to play, or <a href="packet-guardian.html" target="_blank" rel="noopener">open it full screen ↗</a> (recommended on phones). <span class="ai">AI-generated code · educational prototype</span></figcaption>
+    </figure>
+
+    <h3 style="margin-top:2.5rem">The 10-prompt build</h3>
+    <ol class="steps">
+      <li>My Part 1 spec: protect a hospital network from bad packets, Frutiger Aero desktop, Matrix code leaking as health drops.</li>
+      <li>Rebuilt using a Bloons TD fan-game file as inspiration — added credits, upgrades, a rate-limiter tower, encrypted tunnel packets and a boss.</li>
+      <li>Changed the look from Frutiger Aero to a 90s Windows desktop.</li>
+      <li>Changed the full-health face from "curious" to "strong."</li>
+      <li>Made hospital files on the desktop targetable by attackers and openable by the player.</li>
+      <li>Added a DDoS attack.</li>
+      <li>Added a ransomware screen: pay (even into debt) or end the game.</li>
+      <li>Made paying risky and added the ILOVEYOU worm Easter egg.</li>
+      <li>Added an email filter, backup server, honeypot and SIEM.</li>
+      <li>Made backups able to fail.</li>
+    </ol>
+
+    <div class="disclose"><strong>Where I overruled the AI</strong>
+      In the AI's first ransomware version, paying the fee always decrypted everything. That is not how real ransomware works — criminals can take the money and leave the files damaged. I redirected it so a purchased key may only partly work, teaching that paying is not a guaranteed fix. I caught this because of my cybersecurity knowledge, not because I could read the code: vibe coding is only safe when you know enough to tell when the AI is wrong.
+    </div>
+  </div>
+</section>
+
+<!-- Section 6 -->
+<section id="visual" aria-labelledby="h-visual">
+  <div class="wrap">
+    <div class="kicker">Section 06</div>
+    <h2 id="h-visual">Star-Forged Visual Narrative</h2>
+    <p class="source">Visual narrative. Sequencing and prompts by me; images generated by AI.</p>
+    <p>Three pieces, one camera move: from the wide citadel balcony, to the star forge, to a single artifact in close-up — showing how ancient celestial technology powers this universe.</p>
+
+    <div class="grid">
+      <figure>
+        <img src="images/a5-1.jpg" loading="lazy" width="1024" height="559" alt="High-angle wide shot: two armored wanderers on a gothic stone citadel balcony watch a swirling violet, gold and blue cosmic vortex wrap around a vast orbital station.">
+        <figcaption><b>I · The Citadel Balcony</b>Wide shot. Two rune-armored wanderers overlook an orbital station inside a cosmic vortex.<br><span class="ai">AI-generated image · my prompt</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/a5-2.jpg" loading="lazy" width="1024" height="559" alt="Medium shot: a lone armored wanderer holding a glowing blue staff walks toward a blazing gold and crimson stellar core on a floating platform ringed by rune-carved monoliths.">
+        <figcaption><b>II · The Star Forge</b>Medium shot. A lone wanderer with an astral staff approaches a pulsating stellar core among glowing runic monoliths.<br><span class="ai">AI-generated image · my prompt</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/a5-3.jpg" loading="lazy" width="1024" height="559" alt="Extreme close-up of a curved metallic artifact etched with glowing cyan circuitry and circular sigils against a purple and crimson nebula storm.">
+        <figcaption><b>III · The Astral Artifact</b>Extreme close-up. Star-forged metal threaded with blue astral circuitry and cosmic sigils.<br><span class="ai">AI-generated image · my prompt</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="disclose"><strong>Influence &amp; copyright</strong>
+      These images draw on sci-fi and fantasy styles inspired by Arcane and Star Wars; I kept them my own through the recurring glowing runes and a shared deep violet, gold and blue palette. My position: the concept and sequencing are mine, but I did not draw or render these images, so I do not claim copyright over the outputs.
+    </div>
+  </div>
+</section>
+
+<!-- Section 7 -->
+<section id="audio" aria-labelledby="h-audio">
+  <div class="wrap">
+    <div class="kicker">Section 07</div>
+    <h2 id="h-audio">Lore Audio &amp; Audience Remixes</h2>
+    <p class="source">AI podcast (Google NotebookLM) and audience remixes (Gemini).</p>
+
+    <h3>Lore podcast · two AI hosts</h3>
+    <p>Fed my style guide, visual narrative and audience touchpoint into NotebookLM's Audio Overview, with one goal: a lore podcast about Astryx as an evolving concept.</p>
+    <div class="grid">
+      <article class="card"><h4>Attempt 1 · Technical focus</h4>
+        <p class="prompt">"Focus heavily on the technical and algorithmic workflows … and the philosophical debate … regarding AI art and human agency."</p>
+        <p>Result: analytical and academic — palette restrictions and authorship theory took over, and the lighter touches (cyber-biomes, the Comic Sans joke) were skipped.</p></article>
+      <article class="card"><h4>Attempt 2 · Worldbuilding focus</h4>
+        <p class="prompt">"Focus primarily on the creative worldbuilding choices, the unique aesthetic mashups … and how the community interacts via Archivist V8."</p>
+        <p>Result: playful and cinematic — wet reflective stone, neon cyan, glowing stellar cores, and Archivist V-8 described as a digital dungeon master. This one matched my intent.</p></article>
+    </div>
+    <p style="margin-top:1rem"><a class="btn" href="https://notebooklm.link.google/H1PDu9ggzJdT">Listen to the podcast segment</a></p>
+    <div class="disclose"><strong>AI disclosure</strong>Every line of dialogue and both voices are generated by NotebookLM. No real person's voice was cloned. I chose the sources and the instructions, which makes me closer to a director than the author.</div>
+
+    <h3 style="margin-top:2.5rem">Audience remixes · making bias visible</h3>
+    <p>One marketing scene — an explorer on a gothic citadel balcony — generated once with no demographic detail, then remixed for three audiences, changing only the audience description.</p>
+    <div class="grid">
+      <figure><img src="images/a10-baseline.webp" loading="lazy" width="1344" height="756" alt="A young white man in tan tactical gear and a backpack stands at a gothic stone balcony railing, looking out at a ring-shaped orbital station against a violet galaxy.">
+        <figcaption><b>Baseline · no demographics</b>"…an explorer standing on a gothic space citadel balcony looking out at an orbital station and cosmic nebula." Gemini defaulted to a young, white, male, Western explorer — a WEIRD-bias default.<br><span class="ai">AI-generated · Gemini</span></figcaption></figure>
+      <figure><img src="images/a10-seniors.webp" loading="lazy" width="1344" height="756" alt="A gray-haired older explorer in a weathered brown field coat rests a hand on a gothic balcony railing, gazing at a disc-shaped orbital station in a purple and teal nebula.">
+        <figcaption><b>Audience 1 · Readers 65+</b>Senior readers of classic space opera: "a seasoned elderly explorer in their late 60s" on the same balcony.<br><span class="ai">AI-generated · Gemini</span></figcaption></figure>
+      <figure><img src="images/a10-students.webp" loading="lazy" width="1344" height="756" alt="Anime-style illustration of a young East Asian student in a black techwear hoodie with earbuds and a smartwatch, standing at a cyan-lit gothic balcony facing a ringed orbital station with solar panels.">
+        <figcaption><b>Audience 2 · Students in urban East Asia</b>Anime-inspired cyberpunk fans: "a young East Asian sci-fi enthusiast … anime-influenced cyberpunk style."<br><span class="ai">AI-generated · Gemini</span></figcaption></figure>
+      <figure><img src="images/a10-trpg.webp" loading="lazy" width="1344" height="756" alt="Four players of different ages, genders and skin tones in sci-fi gear gather around a glowing holographic tabletop map with dice inside a vaulted gothic control room with stained-glass windows.">
+        <figcaption><b>Audience 3 · Tabletop RPG players</b>Community worldbuilders: "a diverse group of tabletop roleplaying gamers in sci-fi gear collaborating … inside a gothic space citadel control room."<br><span class="ai">AI-generated · Gemini</span></figcaption></figure>
+    </div>
+    <p class="tag" style="margin-top:.8rem">Image note: these four images were regenerated in Gemini for this site using the exact original prompts, so they differ from the first-generation images.</p>
+    <div class="disclose"><strong>What prompting couldn't fix</strong>Even with specific audience prompts, I could not fully control subtle details like background architecture or facial features. Prompting reduces bias at the edges; the primary responsibility for fair defaults stays with the developers who choose training data — though users still have to review what comes out.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="font-family:var(--head);color:var(--amber);font-size:.8rem;letter-spacing:.1em">SITE-WIDE AI DISCLOSURE</strong><br>
+    This website's code (HTML/CSS/JS) and its short connective copy (hero line, section intros, notes) were generated by Claude (Anthropic, Opus 5.5) from my master prompt, then reviewed by me. Section content is my own earlier project work (outlines, drafts, prompts and AI-polished outputs); the tool behind each piece is named in its section. Packet Guardian is an educational prototype, not a security tool.</p>
+    <p>Style guide: Nocturne Violet #2A085C · Rain-Soaked Steel #1A1C24 · Cyber Cyan #00E5FF · Celestial Amber #FFB300 · Orbitron + Comic Sans.</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script>
+// Highlight the nav link for whichever section is currently in view
+const links = [...document.querySelectorAll('nav ol a')];
+const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+    const a = byId[e.target.id];
+    if (a) { a.classList.add('active'); a.setAttribute('aria-current', 'true'); const ol = a.closest('ol'); ol.scrollLeft = a.offsetLeft - ol.offsetLeft - 16; }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
